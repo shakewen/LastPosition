@@ -25,59 +25,21 @@ public sealed class PlayerCardBoundaryTests
     }
 
     [Test]
-    public void Execute_UsesMatchingActionAndRejectsUnknownCard()
+    public void RuntimeAssembly_HasNoDeprecatedPlayerCardExecutor()
     {
-        int attackCalls = 0;
-        int dodgeCalls = 0;
-        int healCalls = 0;
         Type executorType = Type.GetType("PlayerCardExecutor, LastPosition.Runtime");
-        Type requestType = Type.GetType("LastPosition.Domain.Cards.CardUseRequest, LastPosition.Domain");
-        Assert.That(executorType, Is.Not.Null);
-        Assert.That(requestType, Is.Not.Null);
-        object executor = Activator.CreateInstance(
-            executorType,
-            new Func<Vector2, bool>(direction => { attackCalls++; return direction == Vector2.right; }),
-            new Func<Vector2, bool>(direction => { dodgeCalls++; return direction == Vector2.up; }),
-            new Func<bool>(() => { healCalls++; return true; }));
-
-        object attackRequest = Activator.CreateInstance(requestType, "attack", 1f, 0f);
-        object unknownRequest = Activator.CreateInstance(requestType, "unknown", 0f, 0f);
-        object attackResult = Invoke(executor, "Execute", attackRequest);
-        object unknownResult = Invoke(executor, "Execute", unknownRequest);
-
-        Assert.That(ReadProperty(attackResult, "IsAccepted"), Is.EqualTo(true));
-        Assert.That(ReadProperty(unknownResult, "IsAccepted"), Is.EqualTo(false));
-        Assert.That(attackCalls, Is.EqualTo(1));
-        Assert.That(dodgeCalls, Is.EqualTo(0));
-        Assert.That(healCalls, Is.EqualTo(0));
+        Assert.That(executorType, Is.Null);
     }
 
     [Test]
-    public void ConfiguredCardIds_AreUsedForInputAndExecution()
+    public void ConfiguredCardIds_ArePreservedByInputAdapter()
     {
         Type adapterType = Type.GetType("PlayerCardInputAdapter, LastPosition.Runtime");
-        Type executorType = Type.GetType("PlayerCardExecutor, LastPosition.Runtime");
-        Type requestType = Type.GetType("LastPosition.Domain.Cards.CardUseRequest, LastPosition.Domain");
         Assert.That(adapterType, Is.Not.Null);
-        Assert.That(executorType, Is.Not.Null);
-        Assert.That(requestType, Is.Not.Null);
         object adapter = Activator.CreateInstance(adapterType, "shot", "roll", "repair");
         IList requests = (IList)Invoke(adapter, "Collect", true, false, false, Vector2.right, Vector2.zero);
-        int attackCalls = 0;
-        object executor = Activator.CreateInstance(
-            executorType,
-            "shot",
-            "roll",
-            "repair",
-            new Func<Vector2, bool>(direction => { attackCalls++; return direction == Vector2.right; }),
-            new Func<Vector2, bool>(direction => false),
-            new Func<bool>(() => false));
-
-        object result = Invoke(executor, "Execute", requests[0]);
 
         Assert.That(ReadProperty(requests[0], "CardId"), Is.EqualTo("shot"));
-        Assert.That(ReadProperty(result, "IsAccepted"), Is.EqualTo(true));
-        Assert.That(attackCalls, Is.EqualTo(1));
     }
 
     [Test]
@@ -89,6 +51,18 @@ public sealed class PlayerCardBoundaryTests
         AssertSerializedField(adapterType, "playerCombat", typeof(PlayerCombat));
         AssertSerializedField(adapterType, "aimCamera", typeof(Camera));
         AssertSerializedField(adapterType, "externalInputEnabled", typeof(bool));
+    }
+
+    [Test]
+    public void PlayerCombat_HasNoLegacyInputFallback()
+    {
+        Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
+        Type legacyReaderType = Type.GetType("LegacyPlayerCombatInputReader, LastPosition.Runtime");
+
+        Assert.That(playerCombatType, Is.Not.Null);
+        Assert.That(legacyReaderType, Is.Null);
+        Assert.That(playerCombatType.GetField("useLegacyInput", BindingFlags.Instance | BindingFlags.NonPublic), Is.Null);
+        Assert.That(playerCombatType.GetMethod("SetLegacyInputEnabled"), Is.Null);
     }
 
     private static void AssertRequest(object request, string cardId, float directionX, float directionY)

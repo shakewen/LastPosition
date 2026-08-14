@@ -37,7 +37,6 @@ public sealed class TestRoomCompositionRoot : GameCompositionRoot
 
         playerHealth.Configure(new PlayerHealthFeatureController(playerHealth.MaxHealthConfiguration));
         playerInput.Configure(playerCombat, aimCamera);
-        playerCombat.SetLegacyInputEnabled(false);
         playerInput.SetExternalInputEnabled(true);
         combatRoom.ConfigurePlayer(playerCombat.transform);
         error = string.Empty;

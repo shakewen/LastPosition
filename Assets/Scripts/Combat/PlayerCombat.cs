@@ -65,20 +65,11 @@ public sealed class PlayerCombat : MonoBehaviour, IPlayerCardActionPort
     [Header("恢复牌配置")]
     [SerializeField] private CardDefinition healCardDefinition;
 
-    [Header("输入迁移兼容")]
-    [SerializeField] private bool useLegacyInput = true;
-
     // 提供当前手牌控制器的只读访问。
     public HandController Hand => hand;
     public float MoveSpeedMultiplier => isChargingAttack ? GetChargeMoveSpeedMultiplier() : 1f;
-    public bool UsesLegacyInput => useLegacyInput;
     // 在一次玩家按键尝试没有生效时通知显示层。
     public event Action UseRejected;
-
-    public void SetLegacyInputEnabled(bool enabled)
-    {
-        useLegacyInput = enabled;
-    }
 
     // 初始化玩家生命引用和初始手牌。
     private void Awake()
@@ -117,36 +108,6 @@ public sealed class PlayerCombat : MonoBehaviour, IPlayerCardActionPort
             hand.Tick(Time.deltaTime);
         }
 
-        if (!useLegacyInput)
-        {
-            return;
-        }
-
-        HandleLegacyInput();
-    }
-
-    private void HandleLegacyInput()
-    {
-        // 读取本帧 WASD 移动方向，用于更新最近有效的闪避朝向。
-        Vector2 movementDirection = LegacyPlayerCombatInputReader.GetMovementDirection();
-
-        bool chargeableAttack = HasChargeableAttack();
-        if (LegacyPlayerCombatInputReader.IsAttackPressed() && chargeableAttack)
-        {
-            StartAttackCharge();
-        }
-
-        if (LegacyPlayerCombatInputReader.IsAttackReleased() && isChargingAttack)
-        {
-            HandleAttackReleased(LegacyPlayerCombatInputReader.GetAttackDirection(transform));
-        }
-
-        HandleCardInput(
-            LegacyPlayerCombatInputReader.IsAttackPressed() && !chargeableAttack,
-            LegacyPlayerCombatInputReader.IsDodgePressed(),
-            LegacyPlayerCombatInputReader.IsHealPressed(),
-            LegacyPlayerCombatInputReader.GetAttackDirection(transform),
-            movementDirection);
     }
 
     public void HandleCardInput(

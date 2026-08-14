@@ -41,7 +41,6 @@ public sealed class TestRoomCompositionRootTests
             Assert.That(CallBool(root, "TryCompose"), Is.True);
             Assert.That(ReadProperty<bool>(root, "IsComposed"), Is.True);
             Assert.That(playerHealth.IsConfigured, Is.True);
-            Assert.That(ReadProperty<bool>(playerCombat, "UsesLegacyInput"), Is.False);
             Assert.That(ReadProperty<bool>(inputAdapter, "IsExternalInputEnabled"), Is.True);
             Assert.That(ReadProperty<PlayerCombat>(inputAdapter, "PlayerCombat"), Is.SameAs(playerCombat));
             Assert.That(ReadProperty<Camera>(inputAdapter, "AimCamera"), Is.SameAs(aimCamera));
@@ -85,7 +84,6 @@ public sealed class TestRoomCompositionRootTests
             Assert.That(CallBool(root, "TryCompose"), Is.False);
             Assert.That(ReadProperty<bool>(root, "IsComposed"), Is.False);
             Assert.That(playerHealth.IsConfigured, Is.False);
-            Assert.That(ReadProperty<bool>(playerCombat, "UsesLegacyInput"), Is.True);
             Assert.That(ReadProperty<bool>(inputAdapter, "IsExternalInputEnabled"), Is.False);
             Assert.That(ReadProperty<string>(root, "LastError"), Does.Contain("aimCamera"));
         }
