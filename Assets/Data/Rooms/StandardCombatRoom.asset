@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60e7b545288fb60408caca8fc5f22f64, type: 3}
+  m_Name: StandardCombatRoom
+  m_EditorClassIdentifier: 
+  templateId: standard-combat-01
+  gridOrigin: {x: -9, y: -6}
+  gridSize: {x: 18, y: 12}
+  cellSize: 1
+  entranceDirection: 0
+  templateWeight: 1
+  preventConsecutiveRepeat: 1
+  waves:
+  - minimumEnemyCount: 3
+    maximumEnemyCount: 3
+    activationDelay: 0.8
+    formations:
+    - formationId: 
+      weight: 1
+      slots:
+      - anchorId: spawn-melee-near
+        enemyPrefabs:
+        - prefab: {fileID: 1522821927549279826, guid: 100bb8da29a39f94b9976ad198159b7a, type: 3}
+          weight: 1
+      - anchorId: spawn-ranged-far-left
+        enemyPrefabs:
+        - prefab: {fileID: 1522821927549279826, guid: eef5b13f3add14d41838c5925d32073d, type: 3}
+          weight: 1
+      - anchorId: spawn-ranged-far-right
+        enemyPrefabs:
+        - prefab: {fileID: 1522821927549279826, guid: eef5b13f3add14d41838c5925d32073d, type: 3}
+          weight: 1
+  - minimumEnemyCount: 3
+    maximumEnemyCount: 3
+    activationDelay: 0.8
+    formations:
+    - formationId: 
+      weight: 1
+      slots:
+      - anchorId: spawn-melee-near
+        enemyPrefabs:
+        - prefab: {fileID: 1522821927549279826, guid: 100bb8da29a39f94b9976ad198159b7a, type: 3}
+          weight: 1
+      - anchorId: spawn-ranged-far-left
+        enemyPrefabs:
+        - prefab: {fileID: 1522821927549279826, guid: eef5b13f3add14d41838c5925d32073d, type: 3}
+          weight: 1
+      - anchorId: spawn-ranged-far-right
+        enemyPrefabs:
+        - prefab: {fileID: 1522821927549279826, guid: eef5b13f3add14d41838c5925d32073d, type: 3}
+          weight: 1

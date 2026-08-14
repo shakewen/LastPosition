@@ -1,0 +1,14 @@
+{
+  "name": "LastPosition.Presentation",
+  "rootNamespace": "LastPosition.Presentation",
+  "references": ["LastPosition.Application", "LastPosition.Domain"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

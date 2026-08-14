@@ -3,7 +3,17 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Enemy
+  - Obstacle
+  - PlayerProjectile
+  - EnemyProjectile
+  - PlayerBody
+  - EnemyBody
+  - PlayerHurtbox
+  - EnemyHitbox
+  - NavigationObstacle
+  - SolidCover
   layers:
   - Default
   - TransparentFX
@@ -11,17 +21,17 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - Enemy
+  - Obstacle
+  - PlayerProjectile
+  - EnemyProjectile
+  - PlayerBody
+  - EnemyBody
+  - PlayerHurtbox
+  - EnemyHitbox
+  - NavigationObstacle
+  - SolidCover
   - 
   - 
   - 
@@ -40,4 +50,7 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Ground
+    uniqueID: 1623528129
     locked: 0
