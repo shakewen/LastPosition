@@ -12,7 +12,7 @@ public sealed class TestRoomCompositionRootTests
     [Test]
     public void TryCompose_WithExplicitBindings_EnablesExternalInputAndDisablesLegacyInput()
     {
-        Type rootType = Type.GetType("TestRoomCompositionRoot, LastPosition.Runtime");
+        Type rootType = Type.GetType("TestRoomCompositionRoot, LastPosition.Bootstrap");
         Assert.That(rootType, Is.Not.Null);
 
         GameObject playerObject = new GameObject("TestRoomCompositionTest_Player");
@@ -55,7 +55,7 @@ public sealed class TestRoomCompositionRootTests
     [Test]
     public void TryCompose_WhenAimCameraIsMissing_RejectsWithoutChangingInputMode()
     {
-        Type rootType = Type.GetType("TestRoomCompositionRoot, LastPosition.Runtime");
+        Type rootType = Type.GetType("TestRoomCompositionRoot, LastPosition.Bootstrap");
         Assert.That(rootType, Is.Not.Null);
 
         GameObject playerObject = new GameObject("TestRoomCompositionTest_MissingCameraPlayer");

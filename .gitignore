@@ -107,3 +107,6 @@ InitTestScene*.unity*
 
 # Local brainstorming previews and transient workflow state.
 /.superpowers/
+
+# Optional local Skill UI metadata can be regenerated and may contain host-specific encoding.
+/.codex/skills/*/agents/openai.yaml

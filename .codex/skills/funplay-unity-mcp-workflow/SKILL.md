@@ -9,6 +9,10 @@ platform: codex
 
 # Unity MCP Workflow
 
+## LastPosition 目标模式覆盖
+
+活动目标明确为“LastPosition 目标模式”时，目标中授予的全局 MCP/Unity 自动化权限覆盖本文件随后出现的旧“用户手工优先、逐项授权”规则。仍必须遵守 Unity 序列化资源只能通过 MCP/Editor API 修改、保存范围最小化、变更后回读、代码修改后重编译和真实 Test Runner 结果的要求。
+
 Use this skill when Codex or another AI agent is working in a Unity project and needs to verify code, prefabs, UI, Play Mode behavior, screenshots, scene hierarchy, console logs, domain reloads, or MCP connection issues.
 
 ## Operating Loop

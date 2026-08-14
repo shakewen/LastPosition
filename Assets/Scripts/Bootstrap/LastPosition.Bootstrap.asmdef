@@ -1,0 +1,19 @@
+{
+  "name": "LastPosition.Bootstrap",
+  "rootNamespace": "LastPosition.Bootstrap",
+  "references": [
+    "LastPosition.Runtime",
+    "LastPosition.Presentation",
+    "LastPosition.Application",
+    "LastPosition.Domain"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
