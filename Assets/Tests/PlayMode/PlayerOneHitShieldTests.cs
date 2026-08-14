@@ -12,7 +12,7 @@ public sealed class PlayerOneHitShieldTests
     public void TryUseHeal_WhenFullHealth_ConsumesCardAndGrantsShield()
     {
         GameObject player = new GameObject("FullHealthHealShieldTest");
-        PlayerHealth health = player.AddComponent<PlayerHealth>();
+        PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
         PlayerCombat combat = player.AddComponent<PlayerCombat>();
         SetCards(combat.Hand, CardType.Heal);
 
@@ -27,7 +27,7 @@ public sealed class PlayerOneHitShieldTests
     public void TryTakeDamage_WithOneHitShield_ConsumesShieldWithoutLosingHealth()
     {
         GameObject player = new GameObject("OneHitShieldDamageTest");
-        PlayerHealth health = player.AddComponent<PlayerHealth>();
+        PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
         Invoke(health, "GrantOneHitShield");
 
         Assert.That(health.TryTakeDamage(10), Is.False);

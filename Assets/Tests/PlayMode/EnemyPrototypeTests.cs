@@ -194,7 +194,7 @@ public class EnemyPrototypeTests
         // 创建用于承受伤害的玩家对象。
         GameObject playerObject = new GameObject("EnemyProjectilePlayerTest");
         // 添加玩家生命组件。
-        PlayerHealth playerHealth = playerObject.AddComponent<PlayerHealth>();
+        PlayerHealth playerHealth = PlayerHealthTestFactory.AddConfigured(playerObject);
         // 添加玩家碰撞体供弹体识别。
         Collider2D playerCollider = playerObject.AddComponent<CircleCollider2D>();
         // 创建带碰撞体的路障对象。
@@ -236,7 +236,7 @@ public class EnemyPrototypeTests
         // 创建用于承受伤害的玩家对象。
         GameObject playerObject = new GameObject("EnemyProjectileDamagePlayerTest");
         // 添加玩家生命组件。
-        PlayerHealth playerHealth = playerObject.AddComponent<PlayerHealth>();
+        PlayerHealth playerHealth = PlayerHealthTestFactory.AddConfigured(playerObject);
         // 添加玩家碰撞体供弹体识别。
         Collider2D playerCollider = playerObject.AddComponent<CircleCollider2D>();
         // 创建受测敌人弹体对象。
@@ -781,7 +781,7 @@ public class EnemyPrototypeTests
         // 创建承受接触伤害的玩家。
         GameObject playerObject = new GameObject("MeleeEnemyContactPlayerTest");
         // 添加玩家生命组件。
-        PlayerHealth playerHealth = playerObject.AddComponent<PlayerHealth>();
+        PlayerHealth playerHealth = PlayerHealthTestFactory.AddConfigured(playerObject);
         // 添加玩家碰撞体。
         Collider2D playerCollider = playerObject.AddComponent<CircleCollider2D>();
         // 创建近战测试 Profile。

@@ -14,7 +14,8 @@ $required = @(
     'Resources.Load',
     'AddComponent',
     'TDD',
-    'MCP'
+    'MCP',
+    'D-031'
 )
 
 $missing = $required | Where-Object { $content -notmatch [regex]::Escape($_) }

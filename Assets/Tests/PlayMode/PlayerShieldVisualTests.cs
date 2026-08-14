@@ -14,7 +14,7 @@ public sealed class PlayerShieldVisualTests
     public void Update_WhenOneHitShieldGranted_ShowsWhiteShieldAndHidesItAfterAbsorbingDamage()
     {
         GameObject player = new GameObject("PlayerShieldVisualTest");
-        PlayerHealth health = player.AddComponent<PlayerHealth>();
+        PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
         Type visualType = Type.GetType("PlayerShieldVisual, LastPosition.Runtime");
         Assert.That(visualType, Is.Not.Null);
 
@@ -40,7 +40,7 @@ public sealed class PlayerShieldVisualTests
         GameObject player = new GameObject("PlayerShieldBlinkTest");
         try
         {
-            PlayerHealth health = player.AddComponent<PlayerHealth>();
+            PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
             SetField(health, "oneHitShieldDuration", 0.1f);
             Type visualType = Type.GetType("PlayerShieldVisual, LastPosition.Runtime");
             Assert.That(visualType, Is.Not.Null);

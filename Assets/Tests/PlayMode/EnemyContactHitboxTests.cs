@@ -20,7 +20,7 @@ public sealed class EnemyContactHitboxTests
         EnemyProfile profile = ScriptableObject.CreateInstance<EnemyProfile>();
         try
         {
-            PlayerHealth player = playerObject.AddComponent<PlayerHealth>();
+            PlayerHealth player = PlayerHealthTestFactory.AddConfigured(playerObject);
             hurtboxObject.transform.SetParent(playerObject.transform);
             Collider2D hurtbox = hurtboxObject.AddComponent<CircleCollider2D>();
             SetField(profile, "contactDamage", 7);
@@ -61,7 +61,7 @@ public sealed class EnemyContactHitboxTests
         EnemyProfile profile = ScriptableObject.CreateInstance<EnemyProfile>();
         try
         {
-            PlayerHealth player = playerObject.AddComponent<PlayerHealth>();
+            PlayerHealth player = PlayerHealthTestFactory.AddConfigured(playerObject);
             hurtboxObject.transform.SetParent(playerObject.transform);
             Collider2D hurtbox = hurtboxObject.AddComponent<CircleCollider2D>();
             SetField(profile, "contactDamage", 7);

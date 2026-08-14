@@ -22,6 +22,7 @@ public sealed class TestRoomCompositionRootTests
         try
         {
             PlayerCombat playerCombat = playerObject.AddComponent<PlayerCombat>();
+            PlayerHealth playerHealth = playerObject.AddComponent<PlayerHealth>();
             PlayerImprintCollection imprintCollection = playerObject.AddComponent<PlayerImprintCollection>();
             PlayerImprintInteractor imprintInteractor = playerObject.AddComponent<PlayerImprintInteractor>();
             PlayerCombatInputAdapter inputAdapter = playerObject.AddComponent<PlayerCombatInputAdapter>();
@@ -30,6 +31,7 @@ public sealed class TestRoomCompositionRootTests
             Component root = rootObject.AddComponent(rootType);
 
             SetField(root, "playerCombat", playerCombat);
+            SetField(root, "playerHealth", playerHealth);
             SetField(root, "playerInput", inputAdapter);
             SetField(root, "aimCamera", aimCamera);
             SetField(root, "imprintInteractor", imprintInteractor);
@@ -38,6 +40,7 @@ public sealed class TestRoomCompositionRootTests
 
             Assert.That(CallBool(root, "TryCompose"), Is.True);
             Assert.That(ReadProperty<bool>(root, "IsComposed"), Is.True);
+            Assert.That(playerHealth.IsConfigured, Is.True);
             Assert.That(ReadProperty<bool>(playerCombat, "UsesLegacyInput"), Is.False);
             Assert.That(ReadProperty<bool>(inputAdapter, "IsExternalInputEnabled"), Is.True);
             Assert.That(ReadProperty<PlayerCombat>(inputAdapter, "PlayerCombat"), Is.SameAs(playerCombat));
@@ -64,6 +67,7 @@ public sealed class TestRoomCompositionRootTests
         try
         {
             PlayerCombat playerCombat = playerObject.AddComponent<PlayerCombat>();
+            PlayerHealth playerHealth = playerObject.AddComponent<PlayerHealth>();
             PlayerImprintCollection imprintCollection = playerObject.AddComponent<PlayerImprintCollection>();
             PlayerImprintInteractor imprintInteractor = playerObject.AddComponent<PlayerImprintInteractor>();
             PlayerCombatInputAdapter inputAdapter = playerObject.AddComponent<PlayerCombatInputAdapter>();
@@ -71,14 +75,16 @@ public sealed class TestRoomCompositionRootTests
             Component root = rootObject.AddComponent(rootType);
 
             SetField(root, "playerCombat", playerCombat);
+            SetField(root, "playerHealth", playerHealth);
             SetField(root, "playerInput", inputAdapter);
             SetField(root, "imprintInteractor", imprintInteractor);
             SetField(root, "imprintCollection", imprintCollection);
             SetField(root, "combatRoom", roomController);
 
-            LogAssert.Expect(LogType.Error, "TestRoomCompositionRoot 缺少 playerCombat、playerInput、aimCamera、imprintInteractor、imprintCollection 或 combatRoom 引用。");
+            LogAssert.Expect(LogType.Error, "TestRoomCompositionRoot 缺少 playerCombat、playerHealth、playerInput、aimCamera、imprintInteractor、imprintCollection 或 combatRoom 引用。");
             Assert.That(CallBool(root, "TryCompose"), Is.False);
             Assert.That(ReadProperty<bool>(root, "IsComposed"), Is.False);
+            Assert.That(playerHealth.IsConfigured, Is.False);
             Assert.That(ReadProperty<bool>(playerCombat, "UsesLegacyInput"), Is.True);
             Assert.That(ReadProperty<bool>(inputAdapter, "IsExternalInputEnabled"), Is.False);
             Assert.That(ReadProperty<string>(root, "LastError"), Does.Contain("aimCamera"));

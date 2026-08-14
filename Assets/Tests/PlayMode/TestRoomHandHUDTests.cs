@@ -52,7 +52,7 @@ public class TestRoomHandHUDTests
         // 创建隔离的玩家测试物体。
         GameObject playerObject = new GameObject("HandHudPlayerTest");
         // 添加生命组件以满足战斗组件依赖。
-        playerObject.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(playerObject);
         // 添加受测玩家战斗组件。
         PlayerCombat playerCombat = playerObject.AddComponent<PlayerCombat>();
         // 读取战斗组件初始化的手牌控制器。

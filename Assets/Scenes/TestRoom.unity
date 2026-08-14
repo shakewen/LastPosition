@@ -266,6 +266,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerCombat: {fileID: 203530346}
+  playerHealth: {fileID: 203530343}
   playerInput: {fileID: 203530351}
   aimCamera: {fileID: 961739752}
   imprintInteractor: {fileID: 203530349}

@@ -60,7 +60,7 @@ public class PlayerCombatTests
         // 创建隔离的玩家测试物体。
         GameObject player = new GameObject("RejectedUseNotificationTest");
         // 添加生命组件以满足战斗组件依赖。
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         // 添加受测战斗组件。
         Component combat = player.AddComponent(playerCombatType);
         // 记录收到失败通知的次数。
@@ -90,7 +90,7 @@ public class PlayerCombatTests
         // 创建隔离的玩家物体。
         GameObject player = new GameObject("FullHealthCombatTest");
         // 添加生命组件。
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         // 查找运行时程序集中的战斗组件类型。
         Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
         // 断言战斗组件类型存在。
@@ -125,7 +125,7 @@ public class PlayerCombatTests
         // 创建隔离的玩家物体。
         GameObject player = new GameObject("MissingHealthCombatTest");
         // 添加生命组件并保存引用。
-        PlayerHealth health = player.AddComponent<PlayerHealth>();
+        PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
         // 施加首次真实伤害。
         health.TryTakeDamage(40);
         // 查找运行时程序集中的战斗组件类型。
@@ -163,7 +163,7 @@ public class PlayerCombatTests
         // 添加闪避所需的刚体组件。
         Rigidbody2D body = player.AddComponent<Rigidbody2D>();
         // 添加生命组件以验证闪避无敌。
-        PlayerHealth health = player.AddComponent<PlayerHealth>();
+        PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
         // 查找运行时代码程序集中的战斗组件类型。
         Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
         // 断言战斗组件类型存在。
@@ -201,7 +201,7 @@ public class PlayerCombatTests
         // 添加闪避所需的刚体组件。
         player.AddComponent<Rigidbody2D>();
         // 添加生命组件以满足战斗组件依赖。
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         // 查找运行时代码程序集中的战斗组件类型。
         Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
         // 断言战斗组件类型存在。
@@ -231,7 +231,7 @@ public class PlayerCombatTests
     {
         GameObject player = new GameObject("ExternalCardInputTest");
         Rigidbody2D body = player.AddComponent<Rigidbody2D>();
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         PlayerCombat combat = player.AddComponent<PlayerCombat>();
         SetCards(combat.Hand, CardType.Dodge);
         MethodInfo handleCardInput = typeof(PlayerCombat).GetMethod("HandleCardInput");
@@ -253,7 +253,7 @@ public class PlayerCombatTests
         // 添加闪避所需的刚体组件。
         Rigidbody2D body = player.AddComponent<Rigidbody2D>();
         // 添加闪避所需的生命组件。
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         // 查找运行时代码程序集中的战斗组件类型。
         Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
         // 断言战斗组件类型存在。
@@ -293,7 +293,7 @@ public class PlayerCombatTests
         // 添加闪避所需的刚体组件。
         Rigidbody2D body = player.AddComponent<Rigidbody2D>();
         // 添加闪避所需的生命组件。
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         // 查找运行时代码程序集中的战斗组件类型。
         Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
         // 断言战斗组件类型存在。
@@ -323,7 +323,7 @@ public class PlayerCombatTests
         // 创建隔离的玩家物体。
         GameObject player = new GameObject("AttackCombatTest");
         // 添加生命组件以满足战斗组件依赖。
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         // 查找运行时代码程序集中的战斗组件类型。
         Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
         // 断言战斗组件类型存在。
@@ -375,7 +375,7 @@ public class PlayerCombatTests
         // 创建隔离的玩家物体。
         GameObject player = new GameObject("ZeroDirectionAttackCombatTest");
         // 添加生命组件以满足战斗组件依赖。
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         // 查找运行时代码程序集中的战斗组件类型。
         Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
         // 断言战斗组件类型存在。
@@ -407,7 +407,7 @@ public class PlayerCombatTests
         // 创建隔离的玩家测试物体。
         GameObject player = new GameObject("ConfiguredHealValueCombatTest");
         // 添加生命组件并保留引用。
-        PlayerHealth health = player.AddComponent<PlayerHealth>();
+        PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
         // 造成伤害以允许恢复牌生效。
         health.TryTakeDamage(40);
         // 查找运行时战斗组件类型。
@@ -445,7 +445,7 @@ public class PlayerCombatTests
         // 添加闪避所需的刚体组件。
         Rigidbody2D body = player.AddComponent<Rigidbody2D>();
         // 添加闪避所需的生命组件。
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         // 查找运行时战斗组件类型。
         Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
         // 断言战斗组件类型存在。
@@ -479,7 +479,7 @@ public class PlayerCombatTests
         // 创建隔离的玩家测试物体。
         GameObject player = new GameObject("ConfiguredAttackValueCombatTest");
         // 添加战斗组件所需的生命组件。
-        player.AddComponent<PlayerHealth>();
+        PlayerHealthTestFactory.AddConfigured(player);
         // 查找运行时战斗组件类型。
         Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
         // 查找运行时投射物组件类型。
@@ -533,7 +533,7 @@ public class PlayerCombatTests
         CardImprintDefinitionAsset imprint = null;
         try
         {
-            player.AddComponent<PlayerHealth>();
+            PlayerHealthTestFactory.AddConfigured(player);
             Component imprints = player.AddComponent(Type.GetType("PlayerImprintCollection, LastPosition.Runtime"));
             Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
             Type projectileType = Type.GetType("PlayerProjectile, LastPosition.Runtime");
@@ -598,7 +598,7 @@ public class PlayerCombatTests
         CardImprintDefinitionAsset imprint = ScriptableObject.CreateInstance<CardImprintDefinitionAsset>();
         try
         {
-            player.AddComponent<PlayerHealth>();
+            PlayerHealthTestFactory.AddConfigured(player);
             Component imprints = player.AddComponent(Type.GetType("PlayerImprintCollection, LastPosition.Runtime"));
             Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
             Type projectileType = Type.GetType("PlayerProjectile, LastPosition.Runtime");
@@ -660,7 +660,7 @@ public class PlayerCombatTests
         CardImprintDefinitionAsset imprint = ScriptableObject.CreateInstance<CardImprintDefinitionAsset>();
         try
         {
-            PlayerHealth playerHealth = player.AddComponent<PlayerHealth>();
+            PlayerHealth playerHealth = PlayerHealthTestFactory.AddConfigured(player);
             playerHealth.TryTakeDamage(40);
             Component imprints = player.AddComponent(Type.GetType("PlayerImprintCollection, LastPosition.Runtime"));
             Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
@@ -710,7 +710,7 @@ public class PlayerCombatTests
         CardImprintDefinitionAsset imprint = ScriptableObject.CreateInstance<CardImprintDefinitionAsset>();
         try
         {
-            player.AddComponent<PlayerHealth>();
+            PlayerHealthTestFactory.AddConfigured(player);
             Component imprints = player.AddComponent(Type.GetType("PlayerImprintCollection, LastPosition.Runtime"));
             Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
             Type projectileType = Type.GetType("PlayerProjectile, LastPosition.Runtime");
@@ -756,7 +756,7 @@ public class PlayerCombatTests
         CardImprintDefinitionAsset imprint = ScriptableObject.CreateInstance<CardImprintDefinitionAsset>();
         try
         {
-            player.AddComponent<PlayerHealth>();
+            PlayerHealthTestFactory.AddConfigured(player);
             Component imprints = player.AddComponent(Type.GetType("PlayerImprintCollection, LastPosition.Runtime"));
             Type playerCombatType = Type.GetType("PlayerCombat, LastPosition.Runtime");
             Component combat = player.AddComponent(playerCombatType);

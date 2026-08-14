@@ -15,7 +15,7 @@ public class PlayerHealthTests
         try
         {
             SpriteRenderer renderer = player.AddComponent<SpriteRenderer>();
-            PlayerHealth health = player.AddComponent<PlayerHealth>();
+            PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
 
             Assert.That(health.TryTakeDamage(10), Is.True);
             yield return null;
@@ -43,7 +43,7 @@ public class PlayerHealthTests
         // 创建隔离的玩家物体。
         GameObject player = new GameObject("PlayerHealthTest");
         // 通过名称添加尚未实现的组件，使缺失功能表现为测试失败而非编译错误。
-        PlayerHealth health = player.AddComponent<PlayerHealth>();
+        PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
         // 断言生命组件存在。
         Assert.That(health, Is.Not.Null);
         // 查找真实伤害入口。
@@ -83,7 +83,7 @@ public class PlayerHealthTests
         // 创建隔离的玩家物体。
         GameObject player = new GameObject("PlayerDodgeInvulnerabilityTest");
         // 通过名称添加尚未实现的组件，使缺失功能表现为测试失败而非编译错误。
-        PlayerHealth health = player.AddComponent<PlayerHealth>();
+        PlayerHealth health = PlayerHealthTestFactory.AddConfigured(player);
         // 断言生命组件存在。
         Assert.That(health, Is.Not.Null);
         // 查找闪避无敌入口。

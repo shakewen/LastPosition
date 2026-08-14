@@ -21,6 +21,13 @@ description: Use when adding, changing, moving, or reviewing production C#, asmd
 - 不得用 `AddComponent`、`new GameObject` 或临时 HUD 拼装玩法/UI；实体只能经显式绑定或已配置 Prefab Factory 创建。
 - 不得保留新旧两条正式 Feature 路径。替代路径通过测试与场景审计后删除旧路径。
 
+## LastPosition 目标模式覆盖
+
+活动目标明确为“LastPosition 目标模式”时，以 Decision Log 的 `D-031` 为授权来源：可自动使用 Unity MCP 修改代码、测试、程序集、Scene、Prefab、ScriptableObject、Project Settings、Packages、资源引用与文档；验证后可删除已替代路径、commit 和 push，无需恢复旧的逐批手工授权。
+
+- 该授权不削弱本门禁：Unity 序列化资源仍只能通过 Unity Editor/MCP API 修改、保存并回读；每次代码改动仍须重编译，测试结果必须真实读取。
+- 仅当产品规则无法从权威链消除、外部权限失败或存在不可恢复风险时暂停。
+
 ## 变更门
 
 1. 标明所属层、唯一状态所有者、依赖 Port 和 Composition Root 注入点。
